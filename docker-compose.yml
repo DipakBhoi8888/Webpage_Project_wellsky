@@ -1,0 +1,17 @@
+version: "3.2"
+services:
+  firestore_emulator:
+    image: ghcr.io/multani/firestore-emulator:latest
+    environment:
+      - FIRESTORE_PROJECT_ID=google-cloud-firestore-emulator
+      - PORT=8080
+    ports:
+      - 8080:8080
+      - 4000:4000  # Firestore Emulator UI
+  app:
+    image: node:18-alpine
+    environment:
+      - FIRESTORE_EMULATOR_HOST=firestore_emulator:8080
+      - FIRESTORE_PROJECT_ID=google-cloud-firestore-emulator
+    depends_on:
+      - firestore_emulator
